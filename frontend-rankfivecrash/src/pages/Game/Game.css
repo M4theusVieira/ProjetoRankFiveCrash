@@ -1,0 +1,158 @@
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.hud-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 0.85rem;
+}
+
+.hud-role {
+  color: var(--accent);
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.hud-timer {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--text-h);
+}
+
+.ranking-board {
+  width: 100%;
+}
+
+.ranking-instructions {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.ranking-instructions p {
+  margin: 0 0 4px 0;
+  font-weight: bold;
+}
+
+.drag-hint {
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.card-item {
+  display: flex;
+  align-items: center;
+  background-color: var(--code-bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  gap: 12px;
+  cursor: grab;
+  user-select: none;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.card-item:active {
+  cursor: grabbing;
+}
+
+/* Indicador visual de quando o elemento está sendo arrastado */
+.card-item.dragging {
+  opacity: 0.5;
+  border-style: dashed;
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
+}
+
+.drag-handle {
+  color: var(--border);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: grab;
+  padding: 0 2px;
+}
+
+.card-rank {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--accent);
+  min-width: 30px;
+}
+
+.card-content {
+  flex: 1;
+  text-align: left;
+}
+
+.card-content h4 {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  color: var(--text-h);
+}
+
+.card-content p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.card-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btn-arrow {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+
+.btn-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.game-footer {
+  margin-top: 25px;
+  width: 100%;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+}
