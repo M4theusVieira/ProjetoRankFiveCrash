@@ -52,7 +52,7 @@ io.on('connection', (socket) => {
     console.log(`Sala ${roomCode} criada por ${playerName || 'Líder'}`)
   })
 
-  // Evento 2: Entrar na Sala
+  // Evento: Entrar na Sala
   socket.on('join_room', ({ roomCode, playerName }) => {
     const cleanCode = roomCode?.toUpperCase()
     const room = rooms[cleanCode]
