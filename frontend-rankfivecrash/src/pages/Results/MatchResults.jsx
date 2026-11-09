@@ -1,4 +1,5 @@
 import './MatchResults.css'
+import { GAME_MODES } from '../../utils/gameModes'
 
 function MatchResults({ roomData, onNavigate }) {
   // Placar final acumulado de todas as rodadas
@@ -9,11 +10,13 @@ function MatchResults({ roomData, onNavigate }) {
     { rank: 4, name: 'Niick_Player', score: 9, isWinner: false },
   ]
 
+  const modeTitle = GAME_MODES[selectedMode].title
+
   return (
     <div className="match-results-container">
       <header className="results-header">
         <h1>🏆 Fim de Jogo!</h1>
-        <p className="mode-badge">Modo {roomData?.selectedMode || 'Competitivo'}</p>
+        <p className="mode-badge">{modeTitle}</p>
       </header>
 
       <main className="leaderboard-card">

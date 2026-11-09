@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import MainMenu from './pages/MainMenu/MainMenu'
+import { useState, useEffect } from 'react'
+import { socket } from './services/socket'
+
 import Lobby from './pages/Lobby/Lobby'
 import PreGame from './pages/PreGame/PreGame'
 
@@ -13,21 +14,32 @@ import RoundResultsPlayer from './pages/Results/RoundResultsPlayer'
 import MatchResults from './pages/Results/MatchResults'
 
 function App() {
-  const [currentScreen, setCurrentScreen] = useState('menu')
+  const [currentScreen, setCurrentScreen] = useState('lobby')
   const [selectedMode, setSelectedMode] = useState(null)
   const [roomData, setRoomData] = useState(null)
 
-  const handleSelectMode = (modeId) => {
-    setSelectedMode(modeId)
-    setRoomData({ currentRound: 1 })
-    setCurrentScreen('lobby')
-  }
+  useEffect(() => {
+    // Ao receber confirmação de criação de sala pelo servidor backend
+    socket.on('room_created', ({ roomData }) => {setRoomData(roomData), setSelectedMode(roomData.selectedMode), setCurrentScreen('pregame')})
+
+    // Ao receber confirmação de entrada de um jogador
+    socket.on('player_joined', ({ roomData }) => {setRoomData(roomData), setSelectedMode(roomData.selectedMode), setCurrentScreen('pregame')})
+
+    // Tratamento caso o código da sala não exista
+    socket.on('error_message', (message) => {alert(message)})
+
+    return () => {
+      socket.off('room_created')
+      socket.off('player_joined')
+      socket.off('error_message')
+    }
+  }, [])
 
   const handleNavigate = (screen, data = null) => {
-    if (screen === 'menu') {
+    if (screen === 'lobby') {
       setRoomData(null)
       setSelectedMode(null)
-      setCurrentScreen('menu')
+      setCurrentScreen('lobby')
       return
     }
 
@@ -41,12 +53,9 @@ function App() {
 
   return (
     <div className="app-root">
-      {currentScreen === 'menu' && (
-        <MainMenu onSelectGameMode={handleSelectMode} />
-      )}
 
       {currentScreen === 'lobby' && (
-        <Lobby selectedMode={selectedMode} onNavigate={handleNavigate} />
+        <Lobby onNavigate={handleNavigate} />
       )}
 
       {currentScreen === 'pregame' && (
