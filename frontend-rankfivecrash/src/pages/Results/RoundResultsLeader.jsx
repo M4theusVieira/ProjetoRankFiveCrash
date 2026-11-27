@@ -19,7 +19,7 @@ function RoundResultsLeader({ roomData, onNavigate }) {
     <div className="round-results-container">
       <header className="results-header">
         <h2>Resultado da Rodada {currentRound} / {totalRounds}</h2>
-        <p className="subtitle">Resumo do Gabarito e Pontuação do Líder 👑</p>
+        <p className="subtitle">Resumo do Gabarito e Pontuação do Líder</p>
       </header>
 
       <section className="score-banner">
@@ -47,7 +47,7 @@ function RoundResultsLeader({ roomData, onNavigate }) {
 
       <footer className="results-footer" style={{ marginTop: '25px' }}>
         <button className="btn-primary" onClick={handleNextRound}>
-          {currentRound >= totalRounds ? 'Ver Placar Final 🏆' : 'Próxima Rodada ➔'}
+          {currentRound >= totalRounds ? 'Ver Placar Final' : 'Próxima Rodada'}
         </button>
       </footer>
     </div>

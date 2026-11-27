@@ -10,12 +10,12 @@ function MatchResults({ roomData, onNavigate }) {
     { rank: 4, name: 'Niick_Player', score: 9, isWinner: false },
   ]
 
-  const modeTitle = GAME_MODES[selectedMode].title
+  const modeTitle = GAME_MODES[roomData.selectedMode].title
 
   return (
     <div className="match-results-container">
       <header className="results-header">
-        <h1>🏆 Fim de Jogo!</h1>
+        <h1>Fim de Jogo!</h1>
         <p className="mode-badge">{modeTitle}</p>
       </header>
 
@@ -29,7 +29,7 @@ function MatchResults({ roomData, onNavigate }) {
             >
               <span className="player-rank">#{player.rank}</span>
               <span className="player-name">
-                {player.name} {player.isWinner && '👑'}
+                {player.name} {player.isWinner}
               </span>
               <span className="player-score">{player.score} pts</span>
             </li>
@@ -40,9 +40,9 @@ function MatchResults({ roomData, onNavigate }) {
       <footer className="results-footer">
         <button
           className="btn-primary"
-          onClick={() => onNavigate('menu')}
+          onClick={() => onNavigate('lobby')}
         >
-          Menu Principal 🔄
+          Menu Principal
         </button>
       </footer>
     </div>

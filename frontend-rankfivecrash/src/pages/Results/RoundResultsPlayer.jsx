@@ -74,7 +74,7 @@ function RoundResultsPlayer({ roomData, onNavigate }) {
 
         {/* Ranking Oficial do Líder */}
         <div className="comparison-column leader-column">
-          <h3>Ranking do Líder 👑</h3>
+          <h3>Ranking do Líder</h3>
           <ol className="ranking-list">
             {leaderRanking.map((item, index) => (
               <li key={index} className="ranking-item leader-item">
@@ -88,7 +88,7 @@ function RoundResultsPlayer({ roomData, onNavigate }) {
 
       <footer className="results-footer">
         <button className="btn-primary" onClick={handleNextRound}>
-          {currentRound >= totalRounds ? 'Ver Placar Final 🏆' : 'Próxima Rodada ➔'}
+          {currentRound >= totalRounds ? 'Ver Placar Final' : 'Próxima Rodada'}
         </button>
       </footer>
     </div>

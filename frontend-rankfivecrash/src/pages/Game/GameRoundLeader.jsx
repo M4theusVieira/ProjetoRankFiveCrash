@@ -57,21 +57,21 @@ function GameRoundLeader({ roomData, onNavigate }) {
       <header className="game-hud">
         <div className="hud-info">
           <span>Rodada {currentRound} / {totalRounds}</span>
-          <span className="hud-role">👑 VOCÊ É O LÍDER DA RODADA</span>
+          <span className="hud-role">VOCÊ É O LÍDER DA RODADA</span>
         </div>
-        <div className="hud-timer">⏳ {formatTime(timeLeft)}</div>
+        <div className="hud-timer">{formatTime(timeLeft)}</div>
       </header>
 
       <section className="role-banner">
         <div className="leader-badge-box">
-          <h3>Defina o Gabarito Oficial 👑</h3>
+          <h3>Defina o Gabarito Oficial</h3>
           <p>Ordene os 5 itens de acordo com a sua <strong>preferência pessoal</strong> (do 1º ao 5º lugar).</p>
         </div>
       </section>
 
       <main className="ranking-board">
         <div className="ranking-instructions">
-          <small className="drag-hint">💡 Arraste os cards ou use as setas para definir a ordem</small>
+          <small className="drag-hint">Arraste os cards ou use as setas para definir a ordem</small>
         </div>
 
         <div className="cards-list">
@@ -101,7 +101,7 @@ function GameRoundLeader({ roomData, onNavigate }) {
 
       <footer className="game-footer">
         <button className="btn-primary btn-submit" onClick={handleSubmitRanking}>
-          👑 Travar Gabarito da Rodada
+          Travar Gabarito da Rodada
         </button>
       </footer>
     </div>

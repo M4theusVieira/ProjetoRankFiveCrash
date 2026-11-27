@@ -73,15 +73,15 @@ function GamePlayer({ roomData, onNavigate }) {
       <header className="game-hud">
         <div className="hud-info">
           <span>Rodada {currentRound} / {totalRounds}</span>
-          <span className="hud-role">🎯 Adivinhe o Ranking do Líder</span>
+          <span className="hud-role">Adivinhe o Ranking do Líder</span>
         </div>
-        <div className="hud-timer">⏳ {formatTime(timeLeft)}</div>
+        <div className="hud-timer">{formatTime(timeLeft)}</div>
       </header>
 
       {/* Banner explicativo exclusivo do Jogador */}
       <section className="role-banner">
         <div className="player-badge-box">
-          <h3>Hora dos palpites! 🎯</h3>
+          <h3>Hora dos palpites!</h3>
           <p>Ordene os itens tentando adivinhar como o <strong>Líder da Rodada</strong> vai escolher!</p>
         </div>
       </section>
@@ -89,7 +89,7 @@ function GamePlayer({ roomData, onNavigate }) {
       {/* Área dos 5 Cards Reordenáveis */}
       <main className="ranking-board">
         <div className="ranking-instructions">
-          <small className="drag-hint">💡 Arraste os cards ou use as setas para reordenar</small>
+          <small className="drag-hint">Arraste os cards ou use as setas para reordenar</small>
         </div>
 
         <div className="cards-list">
